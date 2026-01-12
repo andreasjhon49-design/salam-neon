@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ucapan Salam Ultimate Neon</title>
+    <style>
+        /* --- CSS UTAMA --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            /* Background Hyper-Vibrant yang Bergerak Cepat dan Kompleks */
+            background: linear-gradient(-60deg, #ff007f, #00ffff, #ffcc00, #007bff, #ff00ff, #00ff7f);
+            background-size: 600% 600%;
+            animation: gradientBG 12s ease infinite alternate;
+            overflow-x: hidden; /* Mencegah scrollbar horizontal saat teks berjalan */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; filter: brightness(1.1); }
+            50% { background-position: 100% 50%; filter: brightness(0.95); }
+            100% { background-position: 0% 50%; filter: brightness(1.1); }
+        }
+
+        /* Container Kartu Utama (Glassmorphism + Neon Glow) */
+        .container {
+            text-align: center;
+            padding: 40px;
+            /* Efek kaca transparan */
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            /* Bayangan Neon ganda (Cyan dan Magenta) sesuai gambar */
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.6), 
+                0 0 60px rgba(255, 0, 255, 0.4),
+                inset 0 0 20px rgba(0, 255, 255, 0.2);
+            max-width: 90%;
+            width: 400px; /* Lebar tetap agar stabil */
+            min-height: 250px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Judul "Ketik Nama:" (Kuning Menyala) */
+        h2 {
+            margin-top: 0;
+            color: #ffff00; 
+            text-shadow: 0 0 10px #ffff00, 0 0 20px #ffaa00;
+            font-size: 2em;
+        }
+        
+        #input-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Jarak antar elemen */
+        }
+
+        /* Input Field (Border Kuning & Teks Kuning Cerah) */
+        #nama-teman {
+            padding: 15px;
+            border-radius: 10px;
+            /* Border Kuning Neon */
+            border: 3px solid #ffff00; 
+            width: 80%;
+            font-size: 1.2em;
+            background-color: rgba(0, 0, 0, 0.5); /* Background input agak gelap */
+            /* WARNA TEKS INPUT: KUNING CERAH AGAR TERLIHAT JELAS */
+            color: #ffff00; 
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            /* Bayangan teks agar makin pop-up */
+            text-shadow: 0 0 5px rgba(255, 255, 0, 0.7);
+        }
+
+        #nama-teman::placeholder {
+            color: rgba(255, 255, 0, 0.5); /* Placeholder kuning transparan */
+        }
+
+        #nama-teman:focus {
+            outline: none;
+            box-shadow: 0 0 20px #ffff00; /* Glow kuning saat fokus */
+        }
+
+        /* Tombol "Lanjut" (Cyan Menyala) */
+        button {
+            padding: 12px 30px;
+            border: 3px solid #00ffff;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            background-color: rgba(0, 255, 255, 0.2); /* Background cyan transparan */
+            color: #00ffff;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        button:hover {
+            background-color: #00ffff;
+            color: #000; /* Teks jadi hitam saat hover */
+            box-shadow: 0 0 30px #00ffff;
+            transform: scale(1.05);
+        }
+
+        /* Area Hasil (Awalnya Sembunyi) */
+        #result-area {
+            display: none;
+            width: 100%;
+            overflow: hidden; /* Penting untuk teks berjalan */
+        }
+
+        /* Kontainer Pesan Dinamis (untuk efek fade) */
+        #dynamic-message {
+            font-weight: bold;
+            opacity: 0; 
+            transition: opacity 0.8s ease-in-out; 
+            min-height: 100px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        /* Gaya Teks Salam (Warna-warni Mengalir) */
+        .salam-style.animated-text {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ff99, #ffff00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: textFlow 3s linear infinite;
+        }
+        @keyframes textFlow { to { background-position: 200% center; } }
+        
+        /* Gaya Teks Kabar (Cyan Menyala & Berjalan) */
+        .kabar-style {
+            font-size: 2em; 
+            color: #00ffff; 
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #0099ff;
+            white-space: nowrap; /* Mencegah teks turun baris */
+            /* Animasi berjalan */
+            animation: moveText 10s linear infinite;
+            display: inline-block; 
+            padding-left: 100%; /* Mulai dari luar kanan */
+        }
+        @keyframes moveText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-200%); } /* Bergerak jauh ke kiri */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="input-area">
+            <h2>Ketik Nama:</h2>
+            <input type="text" id="nama-teman" required>
+            <button onclick="prosesPesan()">Lanjut</button>
+        </div>
+
+        <div id="result-area">
+            <div id="dynamic-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURASI WAKTU ---
+        const FADE_TIME = 800;   // Waktu transisi (0.8 detik)
+        const DISPLAY_TIME = 2500; // Waktu salam tampil (2.5 detik - agar tidak cepat hilang)
+
+        // Fungsi mendapatkan ucapan waktu
+        function getUcapanWaktu() {
+            const jam = new Date().getHours();
+            // Waktu sekarang (sekitar 00:09 WIB) akan masuk "Selamat Malam"
+            if (jam >= 4 && jam < 11) return "Selamat Pagi 🌤️";
+            else if (jam >= 11 && jam < 15) return "Selamat Siang ☀️";
+            else if (jam >= 15 && jam < 18) return "Selamat Sore 🌥️";
+            else return "Selamat Malam 🌙"; 
+        }
+
+        // Fungsi Utama Proses Pesan
+        function prosesPesan() {
+            const namaInput = document.getElementById('nama-teman').value.trim();
+            
+            if (namaInput === "") {
+                alert("Mohon ketik nama terlebih dahulu!");
+                return;
+            }
+
+            const inputArea = document.getElementById('input-area');
+            const resultArea = document.getElementById('result-area');
+            const msgElement = document.getElementById('dynamic-message');
+            
+            const ucapan = getUcapanWaktu();
+            // Siapkan HTML untuk Salam dan Kabar
+            const pesanSalamHTML = `<span class="salam-style animated-text">${ucapan}, ${namaInput}!</span>`;
+            const pesanKabarHTML = `<span class="kabar-style">Bagaimana kabar ${namaInput} hari ini?</span>`;
+
+            // 1. Sembunyikan Input, Tampilkan Area Hasil
+            inputArea.style.display = 'none';
+            resultArea.style.display = 'block';
+            msgElement.style.opacity = 0; // Mulai dari transparan
+            
+            // 2. TAHAP SALAM: Masukkan teks dan Fade-In
+            msgElement.innerHTML = pesanSalamHTML;
+            setTimeout(() => {
+                msgElement.style.opacity = 1;
+            }, 50);
+            
+            // 3. TAHAP TRANSISI: Fade-Out Salam setelah waktu tampil habis
+            setTimeout(() => {
+                msgElement.style.opacity = 0;
+            }, DISPLAY_TIME + FADE_TIME); 
+            
+            // 4. TAHAP KABAR: Ganti konten dan Fade-In Kabar (Berjalan)
+            setTimeout(() => {
+                msgElement.innerHTML = pesanKabarHTML; 
+                msgElement.style.opacity = 1;         
+                // Pastikan alignment di kiri agar animasi berjalan mulai dari tepi
+                msgElement.style.justifyContent = 'flex-start'; 
+            }, DISPLAY_TIME + FADE_TIME + FADE_TIME + 100); // Tambah buffer waktu sedikit
+        }
+    </script>
+
+</body>
+</html>
